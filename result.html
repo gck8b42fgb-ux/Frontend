@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analyse abgeschlossen</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Fortschritt -->
+
+    <div class="progress">
+
+        <div class="progress-step">✓ Eingabe</div>
+        <div class="progress-step">✓ Markieren</div>
+        <div class="progress-step">✓ Vergleich</div>
+        <div class="progress-step progress-active">🎉 Ergebnis</div>
+
+    </div>
+
+    <div class="learning-card">
+
+        <h1>🎉 Analyse abgeschlossen</h1>
+
+        <p>
+            Du hast den Text analysiert und verschiedene
+            Merkmale untersucht.
+        </p>
+
+    </div>
+
+    <!-- ERGEBNISSE -->
+
+    <div class="learning-card">
+
+        <h2>📊 Deine Ergebnisse</h2>
+
+        <div class="result-grid">
+
+            <div class="result-box">
+                <h3>Markierungen</h3>
+                <h1 id="resultHighlights">0</h1>
+            </div>
+
+            <div class="result-box">
+                <h3>Übereinstimmung</h3>
+                <h1 id="resultMatch">75%</h1>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REFLEXION -->
+
+    <div class="learning-card">
+
+        <h2>🤔 Reflexion</h2>
+
+        <p>Wie hast du die Analyse erlebt?</p>
+
+        <br>
+
+        <label>
+            <input type="radio" name="reflection" value="Ich habe neue Dinge gelernt.">
+            Ich habe neue Dinge gelernt.
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="reflection" value="Manche Merkmale waren schwierig.">
+            Manche Merkmale waren schwierig.
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="reflection" value="Die Analyse war einfach.">
+            Die Analyse war einfach.
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="reflection" value="Ich bin mir oft unsicher gewesen.">
+            Ich bin mir oft unsicher gewesen.
+        </label>
+
+        <br><br>
+
+        <button class="btn" onclick="saveReflection()">
+            Reflexion speichern
+        </button>
+
+        <br><br>
+
+        <!-- PERSÖNLICHER HINWEIS (wird nach Speichern eingeblendet) -->
+
+        <div
+            id="reflexionHinweis"
+            style="display:none;">
+        </div>
+
+    </div>
+
+    <!-- LERNFAZIT -->
+
+    <div class="tip-box">
+
+        <h3>💡 Lernfazit</h3>
+
+        <p>
+            Texte können Menschen beeinflussen.
+            Deshalb ist es wichtig,
+            Aussagen kritisch zu prüfen,
+            Quellen zu kontrollieren
+            und verschiedene Perspektiven zu berücksichtigen.
+        </p>
+
+    </div>
+
+    <br>
+
+    <!-- NEUSTART -->
+
+    <div class="learning-card">
+
+        <button
+            class="btn"
+            style="width:100%;"
+            onclick="restartAnalysis()">
+
+            🔄 Neue Analyse starten
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        const highlights =
+            JSON.parse(
+                localStorage.getItem("highlights")
+            ) || [];
+
+        const resultBox =
+            document.getElementById("resultHighlights");
+
+        if (resultBox) {
+            resultBox.textContent = highlights.length;
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

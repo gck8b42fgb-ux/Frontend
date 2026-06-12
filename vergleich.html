@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vergleich der Analyse</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Fortschritt -->
+
+    <div class="progress">
+
+        <div class="progress-step">
+            ✓ Eingabe
+        </div>
+
+        <div class="progress-step">
+            ✓ Markieren
+        </div>
+
+        <div class="progress-step progress-active">
+            ➜ Vergleich
+        </div>
+
+        <div class="progress-step">
+            Ergebnis
+        </div>
+
+    </div>
+
+    <h1>🔍 Vergleich deiner Analyse</h1>
+
+    <p class="subtitle">
+        Vergleiche deine Markierungen mit den vorgeschlagenen KI-Markierungen.
+    </p>
+
+    <div class="comparison-layout">
+
+        <!-- LINKE SPALTE -->
+
+        <div class="comparison-column">
+
+            <div class="learning-card">
+
+                <h2>👤 Deine Markierungen</h2>
+
+                <div id="studentHighlights">
+
+                    <p>
+                        Markierungen werden geladen...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RECHTE SPALTE -->
+
+        <div class="comparison-column">
+
+            <div class="learning-card">
+
+                <h2>🤖 KI-Markierungen</h2>
+
+                <div id="aiHighlights">
+
+                    <div class="learning-card">
+
+                        <strong>
+                            Polarisierung
+                        </strong>
+
+                        <p>
+                            „die da oben“
+                        </p>
+
+                    </div>
+
+                    <div class="learning-card">
+
+                        <strong>
+                            Übertreibungen
+                        </strong>
+
+                        <p>
+                            „alle Bürger“
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+            </div>
+
+    <br>
+
+    <!-- AUSWERTUNG -->
+
+    <div class="learning-card">
+
+        <h2>📊 Auswertung</h2>
+
+        <div class="result-grid">
+
+            <div>
+
+                <h3>✅ Gemeinsam erkannt</h3>
+
+                <div id="matchingHighlights">
+
+                    <ul>
+                        <li>Wird automatisch berechnet</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3>⚠ Übersehene Merkmale</h3>
+
+                <div id="missingHighlights">
+
+                    <ul>
+                        <li>Wird automatisch berechnet</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- ÜBEREINSTIMMUNG -->
+
+    <div class="learning-card">
+
+        <h2>🎯 Übereinstimmung</h2>
+
+        <div class="match-box">
+
+            <h1 id="matchPercentage">
+                75%
+            </h1>
+
+            <p>
+                Übereinstimmung zwischen deiner Analyse
+                und den KI-Markierungen.
+            </p>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- LERNHINWEIS -->
+
+    <div class="tip-box">
+
+        <h3>💡 Lernhinweis</h3>
+
+        <p id="learningHint">
+
+            Vergleiche nicht nur die Markierungen,
+            sondern auch die Begründungen.
+            Unterschiedliche Einschätzungen können
+            gute Diskussionsanlässe sein.
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <!-- BUTTONS -->
+
+    <div class="learning-card">
+
+        <button
+            class="btn"
+            onclick="window.location.href='markieren.html'">
+
+            ← Zurück zum Markieren
+
+        </button>
+
+        <button
+            class="btn"
+            style="float:right;"
+            onclick="window.location.href='result.html'">
+
+            Weiter zur Reflexion →
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Text markieren</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Fortschritt -->
+
+    <div class="progress">
+
+        <div class="progress-step">
+            ✓ Eingabe
+        </div>
+
+        <div class="progress-step progress-active">
+            ➜ Markieren
+        </div>
+
+        <div class="progress-step">
+            Vergleich
+        </div>
+
+        <div class="progress-step">
+            Ergebnis
+        </div>
+
+    </div>
+
+    <h1>🖍 Text analysieren</h1>
+
+    <p class="subtitle">
+        Wähle ein Merkmal aus und markiere passende Stellen im Text.
+    </p>
+
+    <div class="marking-layout">
+
+        <!-- LINKE SPALTE -->
+
+        <div class="sidebar">
+
+            <div class="learning-card">
+
+                <h2>📚 Konzepte</h2>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Polarisierung')">
+                    Polarisierung
+                </button>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Übertreibungen')">
+                    Übertreibungen
+                </button>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Direkte Ansprache')">
+                    Direkte Ansprache
+                </button>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Auffällige Formatierung')">
+                    Auffällige Formatierung
+                </button>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Quellenangaben')">
+                    Quellenangaben
+                </button>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Meinung und Fakten vermischt')">
+                    Meinung & Fakten
+                </button>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Einseitige Darstellung')">
+                    Einseitige Darstellung
+                </button>
+
+                <button
+                    class="concept-btn"
+                    onclick="selectConcept('Logische Schwächen')">
+                    Logische Schwächen
+                </button>
+
+            </div>
+
+            <!-- AKTUELLES KONZEPT -->
+
+            <div class="learning-card">
+
+                <h2>📖 Ausgewähltes Merkmal</h2>
+
+                <h3 id="currentConcept">
+                    Noch keines ausgewählt
+                </h3>
+
+                <div id="conceptExplanation">
+
+                    <p>
+                        Wähle links ein Merkmal aus.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- TIPP -->
+
+            <div class="tip-box">
+
+                <h3>💡 Tipp</h3>
+
+                <p id="conceptTip">
+
+                    Wähle zuerst ein Konzept aus.
+
+                </p>
+
+            </div>
+
+        </div>
+                <!-- MITTLERE SPALTE -->
+
+        <div class="text-area">
+
+            <div class="learning-card">
+
+                <h2>📝 Artikeltext</h2>
+
+                <p>
+                    Markiere eine Textstelle mit der Maus und speichere sie
+                    anschließend mit dem ausgewählten Konzept.
+                </p>
+
+                <br>
+
+                <div
+                    id="articleText"
+                    class="article-text">
+
+                    Text wird geladen...
+
+                </div>
+
+                <br>
+
+                <button
+                    class="btn"
+                    onclick="saveSelectedText()">
+
+                    ➕ Markierung speichern
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RECHTE SPALTE -->
+
+        <div class="results-sidebar">
+
+            <div class="mark-counter">
+
+                <h3>📌 Markierungen</h3>
+
+                <h2 id="highlightCount">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="learning-card">
+
+                <h2>Deine Markierungen</h2>
+
+                <div id="highlightList">
+
+                    <p>
+                        Noch keine Markierungen vorhanden.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="learning-card">
+
+                <button
+                    class="btn"
+                    style="width:100%;"
+                    onclick="goToComparison()">
+
+                    Weiter zum Vergleich →
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
