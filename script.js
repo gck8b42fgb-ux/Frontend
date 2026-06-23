@@ -1,307 +1,553 @@
-// @ts-nocheck
+/* =====================================
+   DATEN
+===================================== */
 
-let currentConcept = null;
+const concepts = {
 
-// ===========================
-// AKKORDEON INDEX.HTML
-// ===========================
+    "Polarisierung": {
+        explanation:
+        "Gruppen werden gegeneinander gestellt.",
+        example:
+        "„Die da oben kümmern sich nicht um normale Bürger.“",
+        tip:
+        "Achte auf Formulierungen wie 'wir gegen sie', 'die Elite' oder 'die da oben'."
+    },
 
-function toggleConcept(id) {
+    "Übertreibungen": {
+        explanation:
+        "Aussagen werden extremer dargestellt als sie tatsächlich sind.",
+        example:
+        "„Alle Bürger werden betroffen sein.“",
+        tip:
+        "Suche nach Begriffen wie immer, niemals, alle oder jeder."
+    },
 
-    const allBoxes =
-        document.querySelectorAll(
-            ".concept-info"
-        );
+    "Direkte Ansprache": {
+        explanation:
+        "Leser werden direkt angesprochen.",
+        example:
+        "„Du musst jetzt handeln!“",
+        tip:
+        "Achte auf Wörter wie du, dich, dein oder euch."
+    },
 
-    allBoxes.forEach(function(box) {
+    "Auffällige Formatierung": {
+        explanation:
+        "Visuelle Hervorhebungen sollen Aufmerksamkeit erzeugen.",
+        example:
+        "„UNGlaublich!!!“",
+        tip:
+        "Suche nach Großbuchstaben oder vielen Ausrufezeichen."
+    },
 
-        if (box.id !== id) {
-            box.style.display = "none";
-        }
+    "Quellenangaben": {
+        explanation:
+        "Der Text verweist auf Studien oder Experten.",
+        example:
+        "„Laut einer Studie der Universität...“",
+        tip:
+        "Achte auf laut Studie, Forschende, Experten oder Untersuchungen."
+    },
 
-    });
+    "Meinung und Fakten vermischt": {
+        explanation:
+        "Wertungen werden als Fakten dargestellt.",
+        example:
+        "„Die völlig falsche Entscheidung.“",
+        tip:
+        "Suche nach wertenden Formulierungen."
+    },
 
-    const currentBox =
-        document.getElementById(id);
+    "Einseitige Darstellung": {
+        explanation:
+        "Nur eine Perspektive wird gezeigt.",
+        example:
+        "Nur eine Seite eines Konflikts kommt zu Wort.",
+        tip:
+        "Überlege, welche Perspektiven fehlen könnten."
+    },
 
-    if (!currentBox) return;
-
-    if (
-        currentBox.style.display === "block"
-    ) {
-        currentBox.style.display = "none";
-    } else {
-        currentBox.style.display = "block";
+    "Logische Schwächen": {
+        explanation:
+        "Schlussfolgerungen sind nicht nachvollziehbar.",
+        example:
+        "„Es regnet, deshalb funktioniert die Politik nicht.“",
+        tip:
+        "Prüfe, ob Ursache und Wirkung logisch zusammenpassen."
     }
 
-}
+};
 
-// ===========================
-// TEXT SPEICHERN
-// ===========================
+/* =====================================
+   MARKIERUNGSSEITE
+===================================== */
 
-function saveAnalysisText() {
+let selectedConcept = "";
 
-    const input =
-        document.getElementById(
-            "inputText"
-        );
+let highlights =
+JSON.parse(
+localStorage.getItem("highlights")
+) || [];
 
-    if (!input) return;
-
-    const text =
-        input.value.trim();
-
-    if (text.length === 0) {
-
-        alert(
-            "Bitte zuerst einen Text eingeben."
-        );
-
-        return;
-    }
-
-    localStorage.setItem(
-        "analysisText",
-        text
-    );
-
-    localStorage.removeItem(
-        "highlights"
-    );
-
-    window.location.href =
-        "markieren.html";
-
-}
-
-// ===========================
-// MARKIEREN.HTML
-// ===========================
-
-function selectConcept(concept) {
-
-    currentConcept = concept;
-
-    const title =
-        document.getElementById(
-            "currentConcept"
-        );
-
-    if (title) {
-        title.textContent =
-            concept;
-    }
-
-}
-
-function loadText() {
+function loadArticle(){
 
     const article =
-        document.getElementById(
-            "articleText"
-        );
+    localStorage.getItem(
+        "articleText"
+    ) || "Kein Text vorhanden.";
 
-    if (!article) return;
+    const articleElement =
+    document.getElementById(
+        "articleText"
+    );
 
-    const text =
-        localStorage.getItem(
-            "analysisText"
-        );
+    if(articleElement){
 
-    if (!text) {
-
-        article.innerHTML =
-            "<p>Kein Text vorhanden.</p>";
-
-        return;
-
+        articleElement.innerText =
+        article;
     }
-
-    article.textContent =
-        text;
-
 }
 
-function getHighlights() {
+function selectConcept(name){
 
-    const saved =
-        localStorage.getItem(
-            "highlights"
-        );
+    selectedConcept = name;
 
-    if (!saved) {
-        return [];
+    const title =
+    document.getElementById(
+        "conceptTitle"
+    );
+
+    const explanation =
+    document.getElementById(
+        "conceptExplanation"
+    );
+
+    const example =
+    document.getElementById(
+        "conceptExample"
+    );
+
+    const tip =
+    document.getElementById(
+        "conceptTip"
+    );
+
+    if(title){
+        title.innerText = name;
     }
 
-    return JSON.parse(saved);
+    if(explanation){
+        explanation.innerText =
+        concepts[name].explanation;
+    }
 
+    if(example){
+        example.innerText =
+        concepts[name].example;
+    }
+
+    if(tip){
+        tip.innerText =
+        concepts[name].tip;
+    }
 }
 
-function saveSelectedText() {
-
-    if (!currentConcept) {
-
-        alert(
-            "Bitte zuerst ein Merkmal auswaehlen."
-        );
-
-        return;
-
-    }
+function saveSelectedText(){
 
     const selectedText =
-        window.getSelection()
-        .toString()
-        .trim();
+    window.getSelection()
+    .toString()
+    .trim();
 
-    if (selectedText === "") {
+    if(!selectedConcept){
+
+        alert(
+            "Bitte zuerst ein Merkmal auswählen."
+        );
+
+        return;
+    }
+
+    if(!selectedText){
 
         alert(
             "Bitte zuerst Text markieren."
         );
 
         return;
-
     }
 
-    const highlights =
-        getHighlights();
-
     highlights.push({
-        concept: currentConcept,
-        text: selectedText
+
+        concept:
+        selectedConcept,
+
+        text:
+        selectedText
+
     });
 
     localStorage.setItem(
         "highlights",
-        JSON.stringify(
-            highlights
-        )
+        JSON.stringify(highlights)
     );
 
-    renderHighlights();
+    updateHighlights();
 
+    const message =
+    document.getElementById(
+        "saveMessage"
+    );
+
+    if(message){
+
+        message.innerHTML =
+
+        "<strong>✓ Markierung gespeichert</strong><br>" +
+
+        selectedConcept +
+
+        ": \"" +
+
+        selectedText +
+
+        "\"";
+    }
 }
 
-function renderHighlights() {
+function updateHighlights(){
 
-    const container =
-        document.getElementById(
-            "highlightList"
-        );
+    const count =
+    document.getElementById(
+        "highlightCount"
+    );
 
-    if (!container) return;
+    if(count){
 
-    const highlights =
-        getHighlights();
-
-    const counter =
-        document.getElementById(
-            "highlightCount"
-        );
-
-    if (counter) {
-        counter.textContent =
-            highlights.length;
+        count.innerText =
+        highlights.length;
     }
 
-    if (highlights.length === 0) {
+    const list =
+    document.getElementById(
+        "highlightList"
+    );
 
-        container.innerHTML =
-            "<p>Noch keine Markierungen vorhanden.</p>";
+    if(list){
 
+        let html = "";
+
+        highlights.forEach(item => {
+
+            html +=
+
+            "<div class='card'>" +
+
+            "<strong>" +
+
+            item.concept +
+
+            "</strong><br>" +
+
+            item.text +
+
+            "</div>";
+
+        });
+
+        if(html === ""){
+
+            html =
+            "Noch keine Markierungen.";
+        }
+
+        list.innerHTML =
+        html;
+    }
+
+    updateProgress();
+}
+
+function updateProgress(){
+
+    const progress =
+    document.getElementById(
+        "progressOverview"
+    );
+
+    if(!progress){
         return;
-
     }
+
+    const foundConcepts =
+    [...new Set(
+        highlights.map(
+            h => h.concept
+        )
+    )];
 
     let html = "";
 
-    highlights.forEach(function(
-        item,
-        index
-    ) {
+    Object.keys(concepts)
+    .forEach(concept => {
 
-        html +=
-            "<div class='learning-card'>" +
-            "<strong>" +
-            item.concept +
-            "</strong>" +
-            "<p>" +
-            item.text +
-            "</p>" +
-            "<button class='btn' onclick='removeHighlight(" +
-            index +
-            ")'>Entfernen</button>" +
-            "</div>";
+        if(
+            foundConcepts.includes(
+                concept
+            )
+        ){
+
+            html +=
+            "✅ " +
+            concept +
+            "<br>";
+
+        }else{
+
+            html +=
+            "⬜ " +
+            concept +
+            "<br>";
+        }
 
     });
 
-    container.innerHTML =
-        html;
-
+    progress.innerHTML =
+    html;
 }
 
-function removeHighlight(index) {
+/* =====================================
+   VERGLEICHSSEITE
+===================================== */
 
-    const highlights =
-        getHighlights();
+function loadComparison(){
 
-    highlights.splice(
-        index,
-        1
+    const studentContainer =
+    document.getElementById(
+        "studentHighlights"
     );
+
+    const aiContainer =
+    document.getElementById(
+        "aiHighlights"
+    );
+
+    if(
+        !studentContainer ||
+        !aiContainer
+    ){
+        return;
+    }
+
+    const studentHighlights =
+    JSON.parse(
+        localStorage.getItem(
+            "highlights"
+        )
+    ) || [];
+
+    const aiHighlights = [
+
+        {
+            concept:"Polarisierung",
+            text:"die da oben"
+        },
+
+        {
+            concept:"Übertreibungen",
+            text:"alle Bürger"
+        },
+
+        {
+            concept:"Direkte Ansprache",
+            text:"du musst handeln"
+        }
+
+    ];
 
     localStorage.setItem(
-        "highlights",
-        JSON.stringify(
-            highlights
-        )
+        "aiHighlights",
+        JSON.stringify(aiHighlights)
     );
 
-    renderHighlights();
+    studentContainer.innerHTML =
+    studentHighlights.map(item =>
 
+        `<div class="card">
+            <strong>${item.concept}</strong><br>
+            ${item.text}
+        </div>`
+
+    ).join("");
+
+    aiContainer.innerHTML =
+    aiHighlights.map(item =>
+
+        `<div class="card">
+            <strong>${item.concept}</strong><br>
+            ${item.text}
+        </div>`
+
+    ).join("");
+
+    compareResults(
+        studentHighlights,
+        aiHighlights
+    );
 }
 
-// ===========================
-// NAVIGATION
-// ===========================
+function compareResults(
+    student,
+    ai
+){
 
-function goToComparison() {
+    const matching =
+    document.getElementById(
+        "matchingHighlights"
+    );
 
-    window.location.href =
-        "vergleich.html";
+    const missing =
+    document.getElementById(
+        "missingHighlights"
+    );
 
+    const percentage =
+    document.getElementById(
+        "matchPercentage"
+    );
+
+    if(
+        !matching ||
+        !missing ||
+        !percentage
+    ){
+        return;
+    }
+
+    const studentConcepts =
+    student.map(
+        x => x.concept
+    );
+
+    const aiConcepts =
+    ai.map(
+        x => x.concept
+    );
+
+    const matches =
+    aiConcepts.filter(
+        x =>
+        studentConcepts.includes(x)
+    );
+
+    const missed =
+    aiConcepts.filter(
+        x =>
+        !studentConcepts.includes(x)
+    );
+
+    matching.innerHTML =
+
+    matches.length
+
+    ?
+
+    "<ul>" +
+
+    matches.map(
+        x => "<li>" + x + "</li>"
+    ).join("")
+
+    +
+
+    "</ul>"
+
+    :
+
+    "Keine Übereinstimmungen.";
+
+    missing.innerHTML =
+
+    missed.length
+
+    ?
+
+    "<ul>" +
+
+    missed.map(
+        x => "<li>" + x + "</li>"
+    ).join("")
+
+    +
+
+    "</ul>"
+
+    :
+
+    "Keine übersehenen Merkmale.";
+
+    const score =
+    Math.round(
+        (
+            matches.length /
+            aiConcepts.length
+        ) * 100
+    );
+
+    percentage.innerText =
+    score + "%";
+
+    localStorage.setItem(
+        "matchScore",
+        score
+    );
 }
 
-function restartAnalysis() {
+/* =====================================
+   ERGEBNISSEITE
+===================================== */
+
+function calculateRisk(){
+
+    const highlights =
+    JSON.parse(
+        localStorage.getItem(
+            "highlights"
+        )
+    ) || [];
+
+    return Math.min(
+        highlights.length * 12,
+        100
+    );
+}
+
+function restartAnalysis(){
 
     localStorage.clear();
 
     window.location.href =
-        "index.html";
-
+    "index.html";
 }
 
-// ===========================
-// REFLEXION SPEICHERN
-// ===========================
+/* =====================================
+   REFLEXION
+===================================== */
 
-function saveReflection() {
+function saveReflection(){
 
     const selected =
-        document.querySelector(
-            'input[name="reflection"]:checked'
-        );
+    document.querySelector(
+        'input[name="reflection"]:checked'
+    );
 
-    if (!selected) {
+    if(!selected){
 
         alert(
-            "Bitte zuerst eine Option auswaehlen."
+            "Bitte eine Antwort auswählen."
         );
 
         return;
-
     }
 
     localStorage.setItem(
@@ -309,94 +555,33 @@ function saveReflection() {
         selected.value
     );
 
-    const hinweise = {
-        "Ich habe neue Dinge gelernt.":
-            "Super! Du hast heute neue Analysefaehigkeiten entwickelt. Wende sie beim naechsten Text wieder an!",
-        "Manche Merkmale waren schwierig.":
-            "Kein Problem! Schau dir die Konzepte auf der Startseite nochmal in Ruhe an.",
-        "Die Analyse war einfach.":
-            "Stark! Du hast ein gutes Gespu\u00fcr f\u00fcr manipulative Texte. Probiere einen schwierigeren Text!",
-        "Ich bin mir oft unsicher gewesen.":
-            "\u00dcbe weiter! Mit jedem Text wirst du sicherer. Die Konzepte auf der Startseite helfen dir dabei."
-    };
+    const result =
+    document.getElementById(
+        "reflectionResult"
+    );
 
-    const hinweisText =
-        hinweise[selected.value];
+    if(result){
 
-    const hinweisBox =
-        document.getElementById(
-            "reflexionHinweis"
-        );
+        result.innerHTML =
 
-    if (hinweisBox && hinweisText) {
+        "<strong>✓ Gespeichert:</strong><br>" +
 
-        hinweisBox.innerHTML =
-            "<div class='tip-box'>" +
-            "<h3>\uD83D\uDCA1 Dein persoenliches Feedback</h3>" +
-            "<p>" + hinweisText + "</p>" +
-            "</div>";
-
-        hinweisBox.style.display = "block";
-
-        hinweisBox.scrollIntoView({
-            behavior: "smooth"
-        });
-
+        selected.value;
     }
-
 }
 
-// ===========================
-// VERGLEICH.HTML
-// ===========================
-
-function renderStudentHighlights() {
-
-    const container =
-        document.getElementById(
-            "studentHighlights"
-        );
-
-    if (!container) return;
-
-    const highlights = getHighlights();
-
-    if (highlights.length === 0) {
-
-        container.innerHTML =
-            "<p>Keine Markierungen vorhanden.</p>";
-
-        return;
-
-    }
-
-    let html = "";
-
-    highlights.forEach(function(item) {
-
-        html +=
-            "<div class='learning-card'>" +
-            "<strong>" + item.concept + "</strong>" +
-            "<p>" + item.text + "</p>" +
-            "</div>";
-
-    });
-
-    container.innerHTML = html;
-
-}
-
-// ===========================
-// START
-// ===========================
+/* =====================================
+   INITIALISIERUNG
+===================================== */
 
 document.addEventListener(
-    "DOMContentLoaded",
-    function() {
+"DOMContentLoaded",
+function(){
 
-        loadText();
-        renderHighlights();
-        renderStudentHighlights();
+    loadArticle();
 
-    }
-);
+    updateHighlights();
+
+    loadComparison();
+
+});

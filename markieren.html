@@ -1,15 +1,22 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<title>Text markieren</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
+    <title>
+        Text analysieren
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
 
 </head>
+
 <body>
 
 <div class="container">
@@ -20,6 +27,10 @@
 
         <div class="progress-step">
             ✓ Eingabe
+        </div>
+
+        <div class="progress-step">
+            ✓ Konzepte
         </div>
 
         <div class="progress-step progress-active">
@@ -36,11 +47,53 @@
 
     </div>
 
-    <h1>🖍 Text analysieren</h1>
+    <h1>
+        🖍 Text analysieren
+    </h1>
 
     <p class="subtitle">
-        Wähle ein Merkmal aus und markiere passende Stellen im Text.
+
+        Markiere Textstellen, die zu den
+        Analysemerkmalen passen.
+
     </p>
+
+    <!-- Anleitung -->
+
+    <div class="instruction-box">
+
+        <h3>
+            📖 So funktioniert die Analyse
+        </h3>
+
+        <ol>
+
+            <li>
+                Wähle links ein Merkmal aus.
+            </li>
+
+            <li>
+                Lies die Erklärung.
+            </li>
+
+            <li>
+                Markiere eine passende
+                Textstelle im Artikel.
+            </li>
+
+            <li>
+                Klicke auf
+                „Markierung speichern“.
+            </li>
+
+            <li>
+                Vergleiche später deine
+                Analyse mit der KI.
+            </li>
+
+        </ol>
+
+    </div>
 
     <div class="marking-layout">
 
@@ -50,137 +103,159 @@
 
             <div class="learning-card">
 
-                <h2>📚 Konzepte</h2>
+                <h2>
+                    📚 Konzepte
+                </h2>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Polarisierung')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Polarisierung')">
                     Polarisierung
                 </button>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Übertreibungen')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Übertreibungen')">
                     Übertreibungen
                 </button>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Direkte Ansprache')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Direkte Ansprache')">
                     Direkte Ansprache
                 </button>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Auffällige Formatierung')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Auffällige Formatierung')">
                     Auffällige Formatierung
                 </button>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Quellenangaben')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Quellenangaben')">
                     Quellenangaben
                 </button>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Meinung und Fakten vermischt')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Meinung und Fakten vermischt')">
                     Meinung & Fakten
                 </button>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Einseitige Darstellung')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Einseitige Darstellung')">
                     Einseitige Darstellung
                 </button>
 
-                <button
-                    class="concept-btn"
-                    onclick="selectConcept('Logische Schwächen')">
+                <button class="concept-btn"
+                        onclick="selectConcept('Logische Schwächen')">
                     Logische Schwächen
                 </button>
 
             </div>
 
-            <!-- AKTUELLES KONZEPT -->
+            <!-- Erklärung -->
 
             <div class="learning-card">
 
-                <h2>📖 Ausgewähltes Merkmal</h2>
+                <h2>
+                    📖 Erklärung
+                </h2>
 
-                <h3 id="currentConcept">
-                    Noch keines ausgewählt
+                <h3 id="conceptTitle">
+                    Noch kein Merkmal ausgewählt
                 </h3>
 
-                <div id="conceptExplanation">
+                <p id="conceptExplanation">
 
-                    <p>
-                        Wähle links ein Merkmal aus.
-                    </p>
+                    Wähle links ein Merkmal aus.
 
-                </div>
+                </p>
 
             </div>
 
-            <!-- TIPP -->
+            <!-- Beispiel -->
+
+            <div class="example-box">
+
+                <h3>
+                    🔍 Beispiel
+                </h3>
+
+                <p id="conceptExample">
+
+                    Beispiel erscheint hier.
+
+                </p>
+
+            </div>
+
+            <!-- Tipp -->
 
             <div class="tip-box">
 
-                <h3>💡 Tipp</h3>
+                <h3>
+                    💡 Was soll ich suchen?
+                </h3>
 
                 <p id="conceptTip">
 
-                    Wähle zuerst ein Konzept aus.
+                    Wähle links ein Merkmal aus.
 
                 </p>
 
             </div>
 
         </div>
-                <!-- MITTLERE SPALTE -->
 
-        <div class="text-area">
+        <!-- MITTE -->
+
+        <div>
 
             <div class="learning-card">
 
-                <h2>📝 Artikeltext</h2>
+                <h2>
+                    📝 Artikeltext
+                </h2>
 
                 <p>
-                    Markiere eine Textstelle mit der Maus und speichere sie
-                    anschließend mit dem ausgewählten Konzept.
+
+                    Markiere eine Textstelle
+                    mit der Maus und speichere
+                    sie anschließend.
+
                 </p>
 
                 <br>
 
-                <div
-                    id="articleText"
-                    class="article-text">
-
-                    Text wird geladen...
+                <div id="articleText"
+                     class="article-text">
 
                 </div>
 
                 <br>
 
-                <button
-                    class="btn"
-                    onclick="saveSelectedText()">
+                <button class="btn"
+                        onclick="saveSelectedText()">
 
                     ➕ Markierung speichern
 
                 </button>
 
+                <br><br>
+
+                <div id="saveMessage">
+
+                </div>
+
             </div>
 
         </div>
 
-        <!-- RECHTE SPALTE -->
+        <!-- RECHTS -->
 
         <div class="results-sidebar">
 
             <div class="mark-counter">
 
-                <h3>📌 Markierungen</h3>
+                <h3>
+                    📌 Markierungen
+                </h3>
 
                 <h2 id="highlightCount">
                     0
@@ -190,13 +265,13 @@
 
             <div class="learning-card">
 
-                <h2>Deine Markierungen</h2>
+                <h2>
+                    🗂 Gespeicherte Markierungen
+                </h2>
 
                 <div id="highlightList">
 
-                    <p>
-                        Noch keine Markierungen vorhanden.
-                    </p>
+                    Noch keine Markierungen.
 
                 </div>
 
@@ -204,16 +279,44 @@
 
             <div class="learning-card">
 
-                <button
-                    class="btn"
+                <h2>
+                    📈 Lernfortschritt
+                </h2>
+
+                <div id="progressOverview">
+
+                    Noch keine Merkmale markiert.
+
+                </div>
+
+            </div>
+
+            <div class="tip-box">
+
+                <h3>
+                    ⚠ Hinweis
+                </h3>
+
+                <p>
+
+                    Es gibt nicht immer nur
+                    eine richtige Lösung.
+
+                    Unterschiedliche Personen
+                    können dieselbe Textstelle
+                    unterschiedlich bewerten.
+
+                </p>
+
+            </div>
+
+            <button class="btn"
                     style="width:100%;"
                     onclick="goToComparison()">
 
-                    Weiter zum Vergleich →
+                Weiter zum Vergleich →
 
-                </button>
-
-            </div>
+            </button>
 
         </div>
 
@@ -221,7 +324,251 @@
 
 </div>
 
-<script src="script.js"></script>
+<script>
+
+const article =
+    localStorage.getItem("articleText") ||
+    "Kein Text vorhanden.";
+
+document.getElementById(
+    "articleText"
+).innerText = article;
+
+let selectedConcept = "";
+
+let highlights =
+    JSON.parse(
+        localStorage.getItem("highlights")
+    ) || [];
+
+const concepts = {
+
+    "Polarisierung": {
+        explanation:
+        "Gruppen werden gegeneinander gestellt.",
+        example:
+        "„Die da oben kümmern sich nicht um normale Bürger.“",
+        tip:
+        "Achte auf Formulierungen wie 'wir gegen sie', 'die Elite' oder 'die da oben'."
+    },
+
+    "Übertreibungen": {
+        explanation:
+        "Aussagen werden extremer dargestellt als sie tatsächlich sind.",
+        example:
+        "„Alle Bürger werden betroffen sein.“",
+        tip:
+        "Suche nach Begriffen wie immer, niemals, alle oder jeder."
+    },
+
+    "Direkte Ansprache": {
+        explanation:
+        "Leser werden direkt angesprochen.",
+        example:
+        "„Du musst jetzt handeln!“",
+        tip:
+        "Achte auf du, dich, dein oder euch."
+    },
+
+    "Auffällige Formatierung": {
+        explanation:
+        "Visuelle Hervorhebungen sollen Aufmerksamkeit erzeugen.",
+        example:
+        "„UNGlaublich!!!“",
+        tip:
+        "Suche nach Großbuchstaben oder vielen Ausrufezeichen."
+    },
+
+    "Quellenangaben": {
+        explanation:
+        "Der Text verweist auf Quellen oder Studien.",
+        example:
+        "„Laut einer Studie der Universität...“",
+        tip:
+        "Achte auf laut Studie, Experten oder Forschende."
+    },
+
+    "Meinung und Fakten vermischt": {
+        explanation:
+        "Persönliche Bewertungen werden als Fakten dargestellt.",
+        example:
+        "„Die völlig falsche Entscheidung.“",
+        tip:
+        "Suche nach wertenden Begriffen."
+    },
+
+    "Einseitige Darstellung": {
+        explanation:
+        "Nur eine Perspektive wird gezeigt.",
+        example:
+        "Nur die Sicht einer Gruppe wird dargestellt.",
+        tip:
+        "Überlege, welche Perspektiven fehlen."
+    },
+
+    "Logische Schwächen": {
+        explanation:
+        "Schlussfolgerungen sind nicht nachvollziehbar.",
+        example:
+        "„Es regnet, deshalb funktioniert die Politik nicht.“",
+        tip:
+        "Prüfe, ob Ursache und Wirkung logisch zusammenpassen."
+    }
+
+};
+
+function selectConcept(name){
+
+    selectedConcept = name;
+
+    document.getElementById(
+        "conceptTitle"
+    ).innerText = name;
+
+    document.getElementById(
+        "conceptExplanation"
+    ).innerText =
+        concepts[name].explanation;
+
+    document.getElementById(
+        "conceptExample"
+    ).innerText =
+        concepts[name].example;
+
+    document.getElementById(
+        "conceptTip"
+    ).innerText =
+        concepts[name].tip;
+}
+
+function saveSelectedText(){
+
+    const selection =
+        window.getSelection()
+        .toString()
+        .trim();
+
+    if(!selectedConcept){
+
+        alert(
+            "Bitte zuerst ein Merkmal auswählen."
+        );
+
+        return;
+    }
+
+    if(!selection){
+
+        alert(
+            "Bitte zuerst Text markieren."
+        );
+
+        return;
+    }
+
+    highlights.push({
+
+        concept: selectedConcept,
+        text: selection
+
+    });
+
+    localStorage.setItem(
+        "highlights",
+        JSON.stringify(highlights)
+    );
+
+    updateHighlights();
+
+    document.getElementById(
+        "saveMessage"
+    ).innerHTML =
+
+    "<strong>✓ Markierung gespeichert</strong><br>" +
+    selectedConcept +
+    ": \"" +
+    selection +
+    "\"";
+}
+
+function updateHighlights(){
+
+    document.getElementById(
+        "highlightCount"
+    ).innerText =
+        highlights.length;
+
+    let html = "";
+
+    highlights.forEach(item => {
+
+        html +=
+        "<p><strong>" +
+        item.concept +
+        "</strong><br>" +
+        item.text +
+        "</p><hr>";
+
+    });
+
+    if(html === ""){
+
+        html =
+        "Noch keine Markierungen.";
+
+    }
+
+    document.getElementById(
+        "highlightList"
+    ).innerHTML = html;
+
+    updateProgress();
+}
+
+function updateProgress(){
+
+    const found =
+        [...new Set(
+            highlights.map(
+                h => h.concept
+            )
+        )];
+
+    let html = "";
+
+    Object.keys(concepts)
+        .forEach(concept => {
+
+        if(found.includes(concept)){
+
+            html +=
+            "✅ " +
+            concept +
+            "<br>";
+
+        } else {
+
+            html +=
+            "⬜ " +
+            concept +
+            "<br>";
+        }
+    });
+
+    document.getElementById(
+        "progressOverview"
+    ).innerHTML = html;
+}
+
+function goToComparison(){
+
+    window.location.href =
+        "vergleich.html";
+}
+
+updateHighlights();
+
+</script>
 
 </body>
 </html>

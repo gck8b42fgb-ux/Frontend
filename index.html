@@ -1,454 +1,147 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<title>Medienkompetenz-Labor</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
+    <title>
+        Explainable Fake News Detector
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
 
 </head>
+
 <body>
 
 <div class="container">
 
-    <header class="header">
+    <!-- Fortschritt -->
+
+    <div class="progress">
+
+        <div class="progress-step progress-active">
+            ➜ Eingabe
+        </div>
+
+        <div class="progress-step">
+            Konzepte
+        </div>
+
+        <div class="progress-step">
+            Markieren
+        </div>
+
+        <div class="progress-step">
+            Vergleich
+        </div>
+
+        <div class="progress-step">
+            Ergebnis
+        </div>
+
+    </div>
+
+    <!-- Logo -->
+
+    <div class="logo-section">
+
+        <div class="logo-circle">
+            🛡️
+        </div>
 
         <h1>
-            🕵️ Medienkompetenz-Labor
+            Explainable Fake News Detector
         </h1>
 
-        <p>
-            Lerne typische Merkmale manipulativer Texte kennen
-            und analysiere anschließend selbst einen
-            Nachrichtenartikel oder Social-Media-Beitrag.
+        <p class="subtitle">
+            Lerne manipulative Kommunikationsmuster
+            in Nachrichtentexten zu erkennen und
+            vergleiche deine Analyse mit einer KI.
         </p>
 
-    </header>
+    </div>
 
-    <section class="learning-card">
+    <!-- Einführung -->
+
+    <div class="card">
 
         <h2>
-            Warum diese Analyse?
+            Was macht dieses Tool?
         </h2>
 
         <p>
-            Nicht alle Texte verfolgen ausschließlich das Ziel zu informieren.
-            Manche Beiträge versuchen gezielt Meinungen zu beeinflussen
-            oder Emotionen hervorzurufen.
-        </p>
 
-        <p>
-            Die folgenden Merkmale helfen dir dabei,
-            problematische Inhalte besser zu erkennen.
-        </p>
+            Dieses Lernsystem unterstützt dich dabei,
+            manipulative Kommunikationsstrategien
+            in Nachrichtenartikeln zu erkennen.
 
-    </section>
-
-    <h2 class="section-title">
-        📚 Analysemerkmale verstehen
-    </h2>
-
-    <p class="subtitle">
-        Klicke auf ein Merkmal, um die Erklärung zu öffnen.
-    </p>
-
-    <!-- POLARISIERUNG -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('polarisierung')">
-
-            ▶ Polarisierung
-
-        </button>
-
-        <div
-            id="polarisierung"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Bei einer Polarisierung werden Menschen oder Gruppen
-                gegeneinander gestellt.
-                Der Text vermittelt den Eindruck,
-                dass es nur zwei Seiten gibt:
-                „wir" und „die anderen".
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>„wir gegen die"</li>
-                <li>„die da oben"</li>
-                <li>Schuldzuweisungen an Gruppen</li>
-                <li>starke Gegensätze</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>
-                „Die normalen Bürger leiden,
-                während die Politiker nur an sich selbst denken."
-            </p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>
-                Werden Menschen pauschal dargestellt
-                oder gegeneinander ausgespielt?
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- ÜBERTREIBUNGEN -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('uebertreibung')">
-
-            ▶ Übertreibungen
-
-        </button>
-
-        <div
-            id="uebertreibung"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Übertreibungen stellen Sachverhalte extremer dar,
-                als sie tatsächlich sind.
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>immer</li>
-                <li>nie</li>
-                <li>alle</li>
-                <li>jeder</li>
-                <li>katastrophal</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>„Jeder weiß, dass dieses Gesetz eine Katastrophe ist."</p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>Stimmt die Aussage wirklich für alle Menschen?</p>
-
-        </div>
-
-    </div>
-
-    <!-- DIREKTE ANSPRACHE -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('ansprache')">
-
-            ▶ Direkte Ansprache
-
-        </button>
-
-        <div
-            id="ansprache"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Der Leser wird direkt angesprochen.
-                Dadurch entsteht das Gefühl, persönlich betroffen zu sein.
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>du</li>
-                <li>dein</li>
-                <li>ihr</li>
-                <li>euch</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>„Du wirst von den Medien belogen."</p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>Sollst du informiert oder emotional beeinflusst werden?</p>
-
-        </div>
-
-    </div>
-
-    <!-- AUFFÄLLIGE FORMATIERUNG -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('formatierung')">
-
-            ▶ Auffällige Formatierung
-
-        </button>
-
-        <div
-            id="formatierung"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Die Gestaltung eines Textes soll Aufmerksamkeit erzeugen
-                oder Emotionen verstärken.
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>GROSSBUCHSTABEN</li>
-                <li>!!!</li>
-                <li>😱 😡</li>
-                <li>auffällige Farben</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>„DAS IST EIN SKANDAL!!! 😱"</p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>Wird die Aussage durch die Gestaltung dramatischer gemacht?</p>
-
-        </div>
-
-    </div>
-
-    <!-- QUELLENANGABEN -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('quellen')">
-
-            ▶ Quellenangaben
-
-        </button>
-
-        <div
-            id="quellen"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Verlässliche Informationen sollten nachvollziehbare
-                Quellen enthalten.
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>Studien werden genannt</li>
-                <li>Experten werden genannt</li>
-                <li>Links zu Quellen vorhanden</li>
-                <li>Zahlen und Daten sind nachvollziehbar</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>„Laut einer Studie der Universität XY ..."</p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>Kannst du die Quelle selbst überprüfen?</p>
-
-        </div>
-
-    </div>
-
-    <!-- MEINUNG UND FAKTEN -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('meinung')">
-
-            ▶ Meinung und Fakten vermischt
-
-        </button>
-
-        <div
-            id="meinung"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Persönliche Bewertungen werden als Tatsachen dargestellt.
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>wertende Begriffe</li>
-                <li>Behauptungen ohne Belege</li>
-                <li>persönliche Einschätzungen</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>„Diese Entscheidung ist eindeutig falsch."</p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>
-                Handelt es sich um einen überprüfbaren Fakt
-                oder um eine persönliche Meinung?
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- EINSEITIGE DARSTELLUNG -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('einseitig')">
-
-            ▶ Einseitige Darstellung
-
-        </button>
-
-        <div
-            id="einseitig"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Ein Thema wird nur aus einer Perspektive dargestellt.
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>nur eine Sichtweise</li>
-                <li>keine Gegenargumente</li>
-                <li>nur positive oder nur negative Aspekte</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>
-                Ein Artikel nennt nur Nachteile einer Maßnahme
-                und verschweigt mögliche Vorteile.
-            </p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>Werden auch andere Perspektiven berücksichtigt?</p>
-
-        </div>
-
-    </div>
-
-    <!-- LOGISCHE SCHWÄCHEN -->
-
-    <div class="accordion-item">
-
-        <button
-            class="accordion-btn"
-            onclick="toggleConcept('logik')">
-
-            ▶ Logische Schwächen
-
-        </button>
-
-        <div
-            id="logik"
-            class="concept-info">
-
-            <h3>📖 Was bedeutet das?</h3>
-
-            <p>
-                Eine Schlussfolgerung wirkt überzeugend,
-                folgt aber nicht logisch aus den genannten Argumenten.
-            </p>
-
-            <h3>🔍 Woran erkenne ich das?</h3>
-
-            <ul>
-                <li>vorschnelle Schlüsse</li>
-                <li>unbelegte Zusammenhänge</li>
-                <li>falsche Ursache-Wirkung-Beziehungen</li>
-            </ul>
-
-            <h3>💬 Beispiel</h3>
-
-            <p>
-                „Seit die neue Regel eingeführt wurde,
-                regnet es häufiger.
-                Die Regel muss schuld sein."
-            </p>
-
-            <h3>🧠 Darauf solltest du achten</h3>
-
-            <p>
-                Folgt die Schlussfolgerung wirklich
-                aus den vorliegenden Informationen?
-            </p>
-
-        </div>
-
-    </div>
-
-    <br><br>
-
-    <!-- TEXTEINGABE -->
-
-    <div class="learning-card">
-
-        <h2>📝 Text analysieren</h2>
-
-        <p>
-            Füge hier einen Nachrichtenartikel,
-            Social-Media-Beitrag oder Kommentar ein.
         </p>
 
         <br>
 
-        <textarea
-            id="inputText"
-            placeholder="Text hier einfügen..."></textarea>
+        <p>
 
-        <br><br>
+            Du wirst:
+
+        </p>
+
+        <ul style="margin-left:25px; margin-top:10px;">
+
+            <li>
+                wichtige Analysemerkmale kennenlernen
+            </li>
+
+            <li>
+                Textstellen selbst markieren
+            </li>
+
+            <li>
+                deine Analyse mit einer KI vergleichen
+            </li>
+
+            <li>
+                eine automatische Auswertung erhalten
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Nachricht -->
+
+    <div class="card">
+
+        <h2>
+            Nachrichtentext
+        </h2>
+
+        <p class="subtitle">
+
+            Füge hier den zu analysierenden
+            Nachrichtentext ein.
+
+        </p>
+
+        <textarea
+            id="newsText"
+            placeholder="Füge hier einen Nachrichtentext ein..."></textarea>
+
+    </div>
+
+    <!-- Start -->
+
+    <div class="card"
+         style="text-align:center;">
 
         <button
             class="btn"
-            onclick="saveAnalysisText()">
+            onclick="startAnalysis()">
 
             Analyse starten →
 
@@ -458,7 +151,34 @@
 
 </div>
 
-<script src="script.js"></script>
+<script>
+
+function startAnalysis() {
+
+    const text =
+        document.getElementById(
+            "newsText"
+        ).value;
+
+    if (!text.trim()) {
+
+        alert(
+            "Bitte einen Nachrichtentext eingeben."
+        );
+
+        return;
+    }
+
+    localStorage.setItem(
+        "articleText",
+        text
+    );
+
+    window.location.href =
+        "konzepte.html";
+}
+
+</script>
 
 </body>
 </html>

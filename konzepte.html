@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Konzepte kennenlernen
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Fortschritt -->
+
+    <div class="progress">
+
+        <div class="progress-step">
+            ✓ Eingabe
+        </div>
+
+        <div class="progress-step progress-active">
+            ➜ Konzepte
+        </div>
+
+        <div class="progress-step">
+            Markieren
+        </div>
+
+        <div class="progress-step">
+            Vergleich
+        </div>
+
+        <div class="progress-step">
+            Ergebnis
+        </div>
+
+    </div>
+
+    <h1>
+        📚 Analysemerkmale kennenlernen
+    </h1>
+
+    <p class="subtitle">
+
+        Bevor du den Text analysierst,
+        lernst du die wichtigsten Merkmale
+        manipulativer Kommunikation kennen.
+
+    </p>
+
+    <!-- Einführung -->
+
+    <div class="instruction-box">
+
+        <h3>
+            🎯 Ziel dieser Aufgabe
+        </h3>
+
+        <p>
+
+            Manipulative Texte verwenden häufig
+            bestimmte sprachliche Muster.
+
+        </p>
+
+        <br>
+
+        <p>
+
+            Lies die Erklärungen aufmerksam durch.
+            Später wirst du diese Merkmale
+            selbst im Text suchen und markieren.
+
+        </p>
+
+    </div>
+
+    <!-- Polarisierung -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Polarisierung
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Polarisierung stellt Gruppen
+                gegeneinander.
+
+            </p>
+
+            <br>
+
+            <h3>
+                Beispiel
+            </h3>
+
+            <p>
+
+                „Die da oben kümmern sich nicht
+                um normale Bürger.“
+
+            </p>
+
+            <br>
+
+            <div class="tip-box">
+
+                💡 Achte auf Aussagen wie:
+
+                <ul>
+
+                    <li>wir gegen sie</li>
+                    <li>die Elite</li>
+                    <li>die da oben</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Übertreibungen -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Übertreibungen
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Aussagen werden extremer dargestellt
+                als sie tatsächlich sind.
+
+            </p>
+
+            <br>
+
+            <h3>
+                Beispiel
+            </h3>
+
+            <p>
+
+                „Alle Bürger werden betroffen sein.“
+
+            </p>
+
+            <br>
+
+            <div class="tip-box">
+
+                💡 Suche nach:
+
+                <ul>
+
+                    <li>alle</li>
+                    <li>immer</li>
+                    <li>niemals</li>
+                    <li>jeder</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Direkte Ansprache -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Direkte Ansprache
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Leser werden direkt angesprochen,
+                um Aufmerksamkeit oder Emotionen
+                zu erzeugen.
+
+            </p>
+
+            <br>
+
+            <h3>
+                Beispiel
+            </h3>
+
+            <p>
+
+                „Du musst jetzt handeln!“
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Auffällige Formatierung -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Auffällige Formatierung
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Großbuchstaben, viele Ausrufezeichen
+                oder andere visuelle Hervorhebungen.
+
+            </p>
+
+            <br>
+
+            <h3>
+                Beispiel
+            </h3>
+
+            <p>
+
+                „UNGlaublich!!!“
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Quellen -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Quellenangaben
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Hinweise auf Studien,
+                Experten oder Quellen.
+
+            </p>
+
+            <br>
+
+            <h3>
+                Beispiel
+            </h3>
+
+            <p>
+
+                „Laut einer Studie der Universität...“
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Meinung -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Meinung und Fakten vermischt
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Persönliche Wertungen werden
+                als Fakten dargestellt.
+
+            </p>
+
+            <br>
+
+            <h3>
+                Beispiel
+            </h3>
+
+            <p>
+
+                „Die völlig falsche Entscheidung
+                wurde getroffen.“
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Einseitig -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Einseitige Darstellung
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Es wird nur eine Perspektive
+                dargestellt.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Logik -->
+
+    <div class="accordion-item">
+
+        <button
+            class="accordion-btn"
+            onclick="toggleAccordion(this)">
+
+            Logische Schwächen
+
+        </button>
+
+        <div class="accordion-content">
+
+            <h3>
+                Definition
+            </h3>
+
+            <p>
+
+                Schlussfolgerungen sind
+                nicht nachvollziehbar.
+
+            </p>
+
+            <br>
+
+            <h3>
+                Beispiel
+            </h3>
+
+            <p>
+
+                „Es regnet heute,
+                deshalb funktioniert die Politik nicht.“
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <div class="card"
+         style="text-align:center;">
+
+        <button
+            class="btn"
+            onclick="window.location.href='markieren.html'">
+
+            Weiter zum Markieren →
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleAccordion(button){
+
+    const content =
+        button.nextElementSibling;
+
+    if(content.style.display === "block"){
+
+        content.style.display = "none";
+
+    } else {
+
+        content.style.display = "block";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

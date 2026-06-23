@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+Analyseergebnis
+</title>
+
+<link rel="stylesheet"
+      href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Fortschritt -->
+
+    <div class="progress">
+
+        <div class="progress-step">
+            ✓ Eingabe
+        </div>
+
+        <div class="progress-step">
+            ✓ Konzepte
+        </div>
+
+        <div class="progress-step">
+            ✓ Markieren
+        </div>
+
+        <div class="progress-step">
+            ✓ Vergleich
+        </div>
+
+        <div class="progress-step progress-active">
+            🎉 Ergebnis
+        </div>
+
+    </div>
+
+    <h1>
+        🎉 Analyse abgeschlossen
+    </h1>
+
+    <p class="subtitle">
+
+        Hier siehst du die Ergebnisse
+        deiner Analyse.
+
+    </p>
+
+    <!-- RISIKO -->
+
+    <div class="learning-card">
+
+        <h2>
+            Manipulationsrisiko
+        </h2>
+
+        <div id="risk-score">
+
+        </div>
+
+        <p id="risk-text">
+
+        </p>
+
+    </div>
+
+    <!-- ÜBEREINSTIMMUNG -->
+
+    <div class="learning-card">
+
+        <h2>
+            🎯 Übereinstimmung mit der KI
+        </h2>
+
+        <div class="match-box">
+
+            <h1 id="matchValue">
+
+            </h1>
+
+        </div>
+
+    </div>
+
+    <!-- MERKMALE -->
+
+    <div class="learning-card">
+
+        <h2>
+            Erkannte Merkmale
+        </h2>
+
+        <div id="featureList">
+
+        </div>
+
+    </div>
+
+    <!-- BEWERTUNG -->
+
+    <div class="learning-card">
+
+        <h2>
+            Gesamtbewertung
+        </h2>
+
+        <p id="overallText">
+
+        </p>
+
+    </div>
+
+    <!-- VERBESSERUNG -->
+
+    <div class="learning-card">
+
+        <h2>
+            Verbesserungsvorschlag
+        </h2>
+
+        <p>
+
+            Eine neutralere Formulierung
+            könnte so aussehen:
+
+        </p>
+
+        <br>
+
+        <div class="article-text"
+             id="improvedText">
+
+        </div>
+
+    </div>
+
+    <!-- REFLEXION -->
+
+    <div class="learning-card">
+
+        <h2>
+            🤔 Reflexion
+        </h2>
+
+        <p>
+
+            Wie hast du die Analyse erlebt?
+
+        </p>
+
+        <br>
+
+        <label>
+
+            <input type="radio"
+                   name="reflection"
+                   value="Ich habe neue Dinge gelernt.">
+
+            Ich habe neue Dinge gelernt.
+
+        </label>
+
+        <br><br>
+
+        <label>
+
+            <input type="radio"
+                   name="reflection"
+                   value="Manche Merkmale waren schwierig.">
+
+            Manche Merkmale waren schwierig.
+
+        </label>
+
+        <br><br>
+
+        <label>
+
+            <input type="radio"
+                   name="reflection"
+                   value="Die Analyse war einfach.">
+
+            Die Analyse war einfach.
+
+        </label>
+
+        <br><br>
+
+        <label>
+
+            <input type="radio"
+                   name="reflection"
+                   value="Ich war mir oft unsicher.">
+
+            Ich war mir oft unsicher.
+
+        </label>
+
+        <br><br>
+
+        <button
+            class="btn"
+            onclick="saveReflection()">
+
+            Reflexion speichern
+
+        </button>
+
+        <br><br>
+
+        <div id="reflectionResult">
+
+        </div>
+
+    </div>
+
+    <!-- LERNFAZIT -->
+
+    <div class="tip-box">
+
+        <h3>
+            💡 Lernfazit
+        </h3>
+
+        <p>
+
+            Texte können Menschen beeinflussen.
+            Deshalb lohnt es sich,
+            Aussagen kritisch zu prüfen,
+            Quellen zu kontrollieren
+            und verschiedene Perspektiven
+            zu berücksichtigen.
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <!-- NEUSTART -->
+
+    <button
+        class="btn"
+        style="width:100%;"
+        onclick="restartAnalysis()">
+
+        🔄 Neue Analyse starten
+
+    </button>
+
+</div>
+
+<script>
+
+/* ==========================
+   Daten laden
+========================== */
+
+const highlights =
+JSON.parse(
+localStorage.getItem("highlights")
+) || [];
+
+const matchScore =
+parseInt(
+localStorage.getItem("matchScore")
+) || 0;
+
+/* ==========================
+   Risiko berechnen
+========================== */
+
+let riskScore =
+Math.min(
+highlights.length * 12,
+100
+);
+
+let riskClass = "";
+let riskText = "";
+
+if(riskScore <= 30){
+
+riskClass = "risk-green";
+
+riskText =
+"Geringes Manipulationsrisiko";
+
+}else if(riskScore <= 60){
+
+riskClass = "risk-yellow";
+
+riskText =
+"Mittleres Manipulationsrisiko";
+
+}else{
+
+riskClass = "risk-red";
+
+riskText =
+"Erhöhtes Manipulationsrisiko";
+
+}
+
+document.getElementById(
+"risk-score"
+).innerHTML =
+
+"<div class='big-score " +
+riskClass +
+"'>" +
+riskScore +
+"</div>";
+
+document.getElementById(
+"risk-text"
+).innerText =
+riskText;
+
+/* ==========================
+   Match
+========================== */
+
+document.getElementById(
+"matchValue"
+).innerText =
+matchScore + "%";
+
+/* ==========================
+   Merkmale
+========================== */
+
+const counts = {};
+
+highlights.forEach(item => {
+
+counts[item.concept] =
+(counts[item.concept] || 0) + 1;
+
+});
+
+let html = "";
+
+for(const feature in counts){
+
+html +=
+
+"<div class='card'>" +
+
+"<strong>" +
+feature +
+"</strong>" +
+
+"<br>" +
+
+counts[feature] +
+" Markierung(en)" +
+
+"</div>";
+
+}
+
+if(html === ""){
+
+html =
+"Keine Merkmale erkannt.";
+
+}
+
+document.getElementById(
+"featureList"
+).innerHTML = html;
+
+/* ==========================
+   Gesamtbewertung
+========================== */
+
+let overall = "";
+
+if(riskScore <= 30){
+
+overall =
+"Der Text enthält nur wenige Hinweise auf manipulative Kommunikation.";
+
+}else if(riskScore <= 60){
+
+overall =
+"Der Text enthält mehrere potenziell manipulative Merkmale.";
+
+}else{
+
+overall =
+"Der Text weist viele Hinweise auf manipulative Kommunikationsstrategien auf.";
+
+}
+
+document.getElementById(
+"overallText"
+).innerText =
+overall;
+
+/* ==========================
+   Verbesserung
+========================== */
+
+const article =
+localStorage.getItem(
+"articleText"
+) || "";
+
+document.getElementById(
+"improvedText"
+).innerText =
+
+"Versuche wertende, übertreibende oder polarisierende Aussagen durch sachliche Formulierungen zu ersetzen.\n\n" +
+
+article;
+
+/* ==========================
+   Reflexion
+========================== */
+
+function saveReflection(){
+
+const selected =
+document.querySelector(
+'input[name="reflection"]:checked'
+);
+
+if(!selected){
+
+alert(
+"Bitte eine Antwort auswählen."
+);
+
+return;
+}
+
+localStorage.setItem(
+"reflection",
+selected.value
+);
+
+document.getElementById(
+"reflectionResult"
+).innerHTML =
+
+"<strong>✓ Gespeichert:</strong><br>" +
+selected.value;
+
+}
+
+/* ==========================
+   Neustart
+========================== */
+
+function restartAnalysis(){
+
+localStorage.clear();
+
+window.location.href =
+"index.html";
+
+}
+
+</script>
+
+</body>
+</html>

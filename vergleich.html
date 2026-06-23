@@ -1,15 +1,22 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Vergleich der Analyse</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
+<title>
+Vergleich der Analyse
+</title>
+
+<link rel="stylesheet"
+      href="style.css">
 
 </head>
+
 <body>
 
 <div class="container">
@@ -20,6 +27,10 @@
 
         <div class="progress-step">
             ✓ Eingabe
+        </div>
+
+        <div class="progress-step">
+            ✓ Konzepte
         </div>
 
         <div class="progress-step">
@@ -36,94 +47,70 @@
 
     </div>
 
-    <h1>🔍 Vergleich deiner Analyse</h1>
+    <h1>
+        🔍 Vergleich deiner Analyse
+    </h1>
 
     <p class="subtitle">
-        Vergleiche deine Markierungen mit den vorgeschlagenen KI-Markierungen.
+
+        Vergleiche deine Markierungen
+        mit den Vorschlägen der KI.
+
     </p>
+
+    <!-- Vergleich -->
 
     <div class="comparison-layout">
 
-        <!-- LINKE SPALTE -->
+        <!-- Nutzer -->
 
-        <div class="comparison-column">
+        <div class="learning-card">
 
-            <div class="learning-card">
+            <h2>
+                👤 Deine Markierungen
+            </h2>
 
-                <h2>👤 Deine Markierungen</h2>
-
-                <div id="studentHighlights">
-
-                    <p>
-                        Markierungen werden geladen...
-                    </p>
-
-                </div>
+            <div id="studentHighlights">
 
             </div>
 
         </div>
 
-        <!-- RECHTE SPALTE -->
+        <!-- KI -->
 
-        <div class="comparison-column">
+        <div class="learning-card">
 
-            <div class="learning-card">
+            <h2>
+                🤖 KI-Markierungen
+            </h2>
 
-                <h2>🤖 KI-Markierungen</h2>
-
-                <div id="aiHighlights">
-
-                    <div class="learning-card">
-
-                        <strong>
-                            Polarisierung
-                        </strong>
-
-                        <p>
-                            „die da oben“
-                        </p>
-
-                    </div>
-
-                    <div class="learning-card">
-
-                        <strong>
-                            Übertreibungen
-                        </strong>
-
-                        <p>
-                            „alle Bürger“
-                        </p>
-
-                    </div>
-
-                </div>
+            <div id="aiHighlights">
 
             </div>
 
         </div>
-            </div>
+
+    </div>
 
     <br>
 
-    <!-- AUSWERTUNG -->
+    <!-- Auswertung -->
 
     <div class="learning-card">
 
-        <h2>📊 Auswertung</h2>
+        <h2>
+            📊 Auswertung
+        </h2>
 
         <div class="result-grid">
 
             <div>
 
-                <h3>✅ Gemeinsam erkannt</h3>
+                <h3>
+                    ✅ Gemeinsam erkannt
+                </h3>
 
                 <div id="matchingHighlights">
-
-                    <ul>
-                        <li>Wird automatisch berechnet</li>
-                    </ul>
 
                 </div>
 
@@ -131,13 +118,11 @@
 
             <div>
 
-                <h3>⚠ Übersehene Merkmale</h3>
+                <h3>
+                    ⚠ Übersehene Merkmale
+                </h3>
 
                 <div id="missingHighlights">
-
-                    <ul>
-                        <li>Wird automatisch berechnet</li>
-                    </ul>
 
                 </div>
 
@@ -149,21 +134,25 @@
 
     <br>
 
-    <!-- ÜBEREINSTIMMUNG -->
+    <!-- Übereinstimmung -->
 
     <div class="learning-card">
 
-        <h2>🎯 Übereinstimmung</h2>
-
         <div class="match-box">
 
+            <h2>
+                🎯 Übereinstimmung
+            </h2>
+
             <h1 id="matchPercentage">
-                75%
+
             </h1>
 
             <p>
-                Übereinstimmung zwischen deiner Analyse
-                und den KI-Markierungen.
+
+                Übereinstimmung zwischen
+                deiner Analyse und der KI.
+
             </p>
 
         </div>
@@ -172,18 +161,19 @@
 
     <br>
 
-    <!-- LERNHINWEIS -->
+    <!-- Lernhinweis -->
 
     <div class="tip-box">
 
-        <h3>💡 Lernhinweis</h3>
+        <h3>
+            💡 Lernhinweis
+        </h3>
 
-        <p id="learningHint">
+        <p>
 
-            Vergleiche nicht nur die Markierungen,
-            sondern auch die Begründungen.
-            Unterschiedliche Einschätzungen können
-            gute Diskussionsanlässe sein.
+            Die KI ist nicht automatisch richtig.
+            Unterschiede können gute Diskussions-
+            und Lernanlässe sein.
 
         </p>
 
@@ -191,7 +181,7 @@
 
     <br>
 
-    <!-- BUTTONS -->
+    <!-- Navigation -->
 
     <div class="learning-card">
 
@@ -199,16 +189,16 @@
             class="btn"
             onclick="window.location.href='markieren.html'">
 
-            ← Zurück zum Markieren
+            ← Zurück
 
         </button>
 
         <button
             class="btn"
             style="float:right;"
-            onclick="window.location.href='result.html'">
+            onclick="goToResult()">
 
-            Weiter zur Reflexion →
+            Weiter zum Ergebnis →
 
         </button>
 
@@ -216,7 +206,195 @@
 
 </div>
 
-<script src="script.js"></script>
+<script>
+
+const studentHighlights =
+JSON.parse(
+localStorage.getItem("highlights")
+) || [];
+
+/*
+  Demo-KI-Markierungen
+
+  Später werden diese
+  vom Backend geliefert.
+*/
+
+const aiHighlights = [
+
+{
+concept:"Polarisierung",
+text:"die da oben"
+},
+
+{
+concept:"Übertreibungen",
+text:"alle Bürger"
+},
+
+{
+concept:"Direkte Ansprache",
+text:"du musst handeln"
+}
+
+];
+
+localStorage.setItem(
+"aiHighlights",
+JSON.stringify(aiHighlights)
+);
+
+/* -------------------- */
+/* Nutzer anzeigen */
+/* -------------------- */
+
+let studentHTML = "";
+
+studentHighlights.forEach(item => {
+
+studentHTML +=
+
+"<div class='card'>" +
+"<strong>" +
+item.concept +
+"</strong><br>" +
+item.text +
+"</div>";
+
+});
+
+if(studentHTML === ""){
+
+studentHTML =
+"<p>Keine Markierungen vorhanden.</p>";
+
+}
+
+document.getElementById(
+"studentHighlights"
+).innerHTML = studentHTML;
+
+/* -------------------- */
+/* KI anzeigen */
+/* -------------------- */
+
+let aiHTML = "";
+
+aiHighlights.forEach(item => {
+
+aiHTML +=
+
+"<div class='card'>" +
+"<strong>" +
+item.concept +
+"</strong><br>" +
+item.text +
+"</div>";
+
+});
+
+document.getElementById(
+"aiHighlights"
+).innerHTML = aiHTML;
+
+/* -------------------- */
+/* Vergleich */
+/* -------------------- */
+
+const studentConcepts =
+studentHighlights.map(
+x => x.concept
+);
+
+const aiConcepts =
+aiHighlights.map(
+x => x.concept
+);
+
+const matches =
+aiConcepts.filter(
+x => studentConcepts.includes(x)
+);
+
+const missing =
+aiConcepts.filter(
+x => !studentConcepts.includes(x)
+);
+
+/* Gemeinsam */
+
+if(matches.length){
+
+document.getElementById(
+"matchingHighlights"
+).innerHTML =
+
+"<ul>" +
+matches.map(
+x => "<li>" + x + "</li>"
+).join("") +
+"</ul>";
+
+}else{
+
+document.getElementById(
+"matchingHighlights"
+).innerHTML =
+"Keine Übereinstimmungen.";
+
+}
+
+/* Übersehen */
+
+if(missing.length){
+
+document.getElementById(
+"missingHighlights"
+).innerHTML =
+
+"<ul>" +
+missing.map(
+x => "<li>" + x + "</li>"
+).join("") +
+"</ul>";
+
+}else{
+
+document.getElementById(
+"missingHighlights"
+).innerHTML =
+"Keine übersehenen Merkmale.";
+
+}
+
+/* Prozent */
+
+const matchScore =
+Math.round(
+(matches.length /
+aiConcepts.length) * 100
+);
+
+document.getElementById(
+"matchPercentage"
+).innerText =
+matchScore + "%";
+
+localStorage.setItem(
+"matchScore",
+matchScore
+);
+
+/* -------------------- */
+
+function goToResult(){
+
+window.location.href =
+"ergebnis.html";
+
+}
+
+</script>
 
 </body>
 </html>
